@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* HANYA Montserrat. "sans-serif" tetap wajib ada di akhir sebagai aturan dasar CSS, 
+     tapi browser akan memprioritaskan Montserrat 100% */
+  --font-sans: var(--font-montserrat), sans-serif;
+
+  /* Warna Custom */
+  --color-unsil-primary: #FDB813;
+  --color-unsil-dark: #1a1a1a;
+  --color-unsil-light: #f8f9fa;
+  --color-unsil-slate: #64748b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .glass-effect {
+    @apply bg-white/95 backdrop-blur-md;
   }
 }
 
+/* Base Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* FORCE: Paksa semua text di body menggunakan variable Montserrat secara langsung */
+  font-family: var(--font-montserrat), sans-serif;
+  
+  @apply text-unsil-dark bg-gray-50 antialiased selection:bg-unsil-primary selection:text-white;
 }
